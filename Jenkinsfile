@@ -43,7 +43,7 @@ pipeline {
                     ansiblePlaybook(
                         playbook: '/var/lib/jenkins/workspace/deploy-jar.yml',
                         inventory: '/var/lib/jenkins/workspace/inventory.ini',
-                        extras: '-e "ansible_ssh_private_key_file=/var/lib/jenkins/workspace/deploy.pem"'
+                        
                     )
                 }
             }
