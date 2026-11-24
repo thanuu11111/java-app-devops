@@ -38,15 +38,14 @@ pipeline {
         }
      
         stage('Deploy to EC2') {
-            steps {
-                sshagent(['ec2-ssh-key']) { // Use the credential ID here
-                    ansiblePlaybook(
-                        playbook: '/var/lib/jenkins/workspace/deploy-jar.yml',
-                        inventory: '/var/lib/jenkins/workspace/inventory.ini',
-                        extras: '-e "ansible_ssh_private_key_file=/var/lib/jenkins/workspace/deploy.pem"'
-                    )
-                }
-            }
+             steps {
+                sshagent(['ec2-ssh-key']) {
+                ansiblePlaybook(
+                playbook: '/var/lib/jenkins/workspace/deploy-jar.yml',
+                inventory: '/var/lib/jenkins/workspace/inventory.ini'
+            )
         }
+    }
+   }
     }
 }
