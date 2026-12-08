@@ -1,5 +1,5 @@
 # Base image
-FROM openjdk:17-jdk-alpine
+FROM eclipse-temurin:17-jre-alpine
 
 # Set working directory
 WORKDIR /usr/src/app
